@@ -3,7 +3,7 @@ import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 import { flaskRedirectBody } from "@/lib/werkzeug";
 
 // Partie publique : fichiers, API (protégée par jeton dans chaque route), ressources statiques, connexion.
-const PUBLIC = [/^\/files\//, /^\/api\//, /^\/static\//, /^\/_next\//, /^\/fonts\//, /^\/favicon\.ico$/, /^\/login$/, /^\/auth\/login$/, /^\/logout$/];
+const PUBLIC = [/^\/files\//, /^\/api\//, /^\/static\//, /^\/_next\//, /^\/fonts\//, /^\/icon\.svg$/, /^\/login$/, /^\/auth\/login$/, /^\/logout$/];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
