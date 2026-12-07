@@ -40,3 +40,6 @@ backup.zip
 *.log
 *.bak
 *.swp
+
+# Backups locaux
+grippy-*.zip
