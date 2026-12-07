@@ -16,7 +16,7 @@ const dev = process.argv.includes("--dev");
 // .env lu avant tout, pour HOST et PORT.
 nextEnv.loadEnvConfig(process.cwd(), dev);
 const port = Number(process.env.PORT ?? 3000);
-const hostname = process.env.HOST ?? "127.0.0.1";
+const hostname = process.env.HOST || "0.0.0.0";
 
 const PREFIX = "x-grippy-";
 

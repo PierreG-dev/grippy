@@ -53,14 +53,17 @@ Cas authentifiés (contrat d'envoi de learn), à lancer par Pierre :
 GRIPPY_API_TOKEN=… node nonreg/capture.mjs --resume --token --with-upload
 ```
 
-## Déploiement sur le VPS
+## Déploiement sur Coolify
 
-1. Node 22+, puis `npm ci && npm run build`.
-2. `.env` : mêmes `API_TOKEN`, `ADMIN_USER`, `ADMIN_PASS` que l'ancienne version, `PUBLIC_URL`, `GRIPPY_DATA_DIR`.
-3. Reprise : `npm run import-legacy -- --data /chemin/des/donnees` avec les derniers exports et la capture.
-4. Service systemd : `ExecStart=/usr/bin/node server.mjs`, `WorkingDirectory=` le dépôt, `EnvironmentFile=` le `.env`.
-5. nginx devant (TLS, `client_max_body_size 1g;`, `proxy_request_buffering off;`, en-têtes
-   `X-Forwarded-Proto` et `X-Real-IP`). `gzip` possible pour le JSON des routes ; inutile sur `/files/` (archives déjà compressées).
-6. Avant de basculer le DNS : rejeu de la capture contre le VPS, 0 différence bloquante.
+1. Application depuis le dépôt (build Nixpacks : `npm ci && npm run build`, démarrage `npm start`), port exposé `3000`.
+2. Variables : mêmes `API_TOKEN`, `ADMIN_USER`, `ADMIN_PASS` que l'ancienne version, `SECRET_KEY`, `PUBLIC_URL`,
+   `GRIPPY_DATA_DIR=/data`. Le serveur écoute sur `0.0.0.0` par défaut (`HOST`), ce qu'exige le proxy de Coolify.
+3. Persistent Storage : un **Volume** (ex. `grippy-data`) monté sur `/data`. Il contient tout l'état : base SQLite,
+   fichiers, sauvegardes. Sans lui, tout est perdu à chaque redéploiement.
+4. Reprise : les exports et la capture ne sont pas dans le dépôt, donc pas dans le conteneur. Lancer
+   `npm run import-legacy` en local, puis, application arrêtée, copier le contenu de `data/` dans le volume
+   (`docker volume ls | grep grippy-data`, puis `/var/lib/docker/volumes/<volume>/_data/` sur le serveur).
+5. Avant de basculer le DNS : rejeu de la capture contre le nouveau déploiement, 0 différence bloquante.
 
-Sauvegarde automatique : chaque semaine par défaut dans `data/backups/` (réglable dans l'interface).
+Sauvegarde automatique : chaque semaine par défaut dans `$GRIPPY_DATA_DIR/backups/` (réglable dans l'interface).
+Elle reste dans le volume : la copier aussi ailleurs (sauvegarde du volume par Coolify ou copie régulière).
