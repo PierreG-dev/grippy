@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Grippy – Connexion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#efece9}
+*{box-sizing:border-box}
+button,input{font:inherit}
+a{color:#b5492e}a:hover{color:#754f44}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Lato, sans-serif; color: #373737; background: #efece9; display: flex; flex-direction: column">
+  <div style="height: 8px; background: #754f44"></div>
+  <main style="flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 48px 20px">
+    <form method="post" action="/login" style="width: 100%; max-width: 400px; background: #fff; border: 1px solid #754f4424; border-radius: 12px; box-shadow: 0 6px 0 #754f4418; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+      <div style="text-align: center; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: Silkscreen, cursive; font-size: 34px; color: #b5492e">GRIPPY</span>
+        <span style="font-family: Silkscreen, cursive; font-size: 11px; color: #754f44">CDN + MOCK API · ADMIN</span>
+      </div>
+
+      <sc-if value="{{error}}" hint-placeholder-val="{{ false }}">
+        <p role="alert" style="margin: 0; font-size: 14px; color: #8a2a1c; background: #f3dede; border-radius: 8px; padding: 10px 12px">Identifiants incorrects.</p>
+      </sc-if>
+
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Nom d'utilisateur
+        <input name="username" autocomplete="username" style="border: 1px solid #754f4440; border-radius: 6px; padding: 12px; font-weight: 400; font-size: 15px">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Mot de passe
+        <span style="display: flex; border: 1px solid #754f4440; border-radius: 6px; overflow: hidden; font-weight: 400">
+          <input name="password" type="{{pwType}}" autocomplete="current-password" style="border: 0; padding: 12px; width: 100%; font-size: 15px">
+          <button type="button" onClick="{{togglePw}}" aria-label="Afficher le mot de passe" style="cursor: pointer; border: 0; background: #f8f6f4; padding: 0 14px; color: #754f44"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+        </span>
+      </label>
+      <label style="display: flex; gap: 8px; align-items: center; font-size: 14px">
+        <input type="checkbox" name="remember" style="width: 18px; height: 18px; accent-color: #b5492e"> Rester connecté 30 jours
+      </label>
+      <button type="button" onClick="{{submit}}" style="cursor: pointer; font-family: Silkscreen, cursive; font-size: 15px; color: #fff; background: #b5492e; box-shadow: 0 3px 0 #7f3220; border: 0; padding: 14px; border-radius: 6px">Se connecter</button>
+      <p style="margin: 0; text-align: center; font-size: 12px; color: #5a5552">Espace réservé au formateur. Les fichiers et les routes publiques restent accessibles sans connexion.</p>
+    </form>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { show: false, error: false }; }
+  renderVals() {
+    return {
+      error: this.state.error,
+      pwType: this.state.show ? 'text' : 'password',
+      togglePw: () => this.setState({ show: !this.state.show }),
+      submit: () => this.setState({ error: !this.state.error })
+    };
+  }
+}
+</script>
+</body>
+</html>

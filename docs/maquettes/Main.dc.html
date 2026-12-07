@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Grippy – Routes mock</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#efece9}
+*{box-sizing:border-box}
+button,input,select{font:inherit}
+a{color:#b5492e}a:hover{color:#754f44}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Lato, sans-serif; color: #373737; background: #efece9">
+  <header style="background: #754f44; color: #fce3c0">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <span style="font-family: Silkscreen, cursive; font-size: 22px; color: #fff">GRIPPY</span>
+        <span style="font-family: Silkscreen, cursive; font-size: 11px; color: #f9c784">CDN + MOCK API</span>
+      </div>
+      <nav style="display: flex; flex-wrap: wrap; gap: 4px; flex-grow: 1">
+        <a href="Fichiers.dc.html" style="font-family: Silkscreen, cursive; font-size: 13px; color: #fce3c0; text-decoration: none; padding: 10px 14px; border-radius: 6px">Fichiers</a>
+        <a href="Main.dc.html" style="font-family: Silkscreen, cursive; font-size: 13px; color: #373737; background: #f9c784; text-decoration: none; padding: 10px 14px; border-radius: 6px">Routes</a>
+        <a href="Sauvegarde.dc.html" style="font-family: Silkscreen, cursive; font-size: 13px; color: #fce3c0; text-decoration: none; padding: 10px 14px; border-radius: 6px">Sauvegarde</a>
+      </nav>
+      <a href="#" style="font-size: 14px; color: #fce3c0">Déconnexion</a>
+    </div>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-family: Silkscreen, cursive; font-weight: 400; font-size: 32px; color: #b5492e">Routes mock</h1>
+        <p style="margin: 6px 0 0; color: #5a5552">35 routes · 4 groupes · base <code style="font-family: Consolas, ui-monospace, monospace; background: #fce3c0; padding: 2px 6px; border-radius: 4px">/api/mock/</code></p>
+      </div>
+      <a href="Route.dc.html" style="font-family: Silkscreen, cursive; font-size: 14px; color: #fff; background: #b5492e; box-shadow: 0 3px 0 #7f3220; text-decoration: none; padding: 13px 20px; border-radius: 6px">+ Nouvelle route</a>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: #f8f6f4; border: 1px solid #754f4424; border-radius: 10px; padding: 12px">
+      <label style="flex: 1 1 280px; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #754f4440; border-radius: 6px; padding: 0 12px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5a5552" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="search" placeholder="Rechercher une route…" aria-label="Rechercher une route" style="border: 0; outline: 0; padding: 11px 0; width: 100%; background: transparent">
+      </label>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+          <button onClick="{{g.pick}}" style="font-size: 13px; {{g.style}}">{{g.label}} <span style="opacity: .7">{{g.count}}</span></button>
+        </sc-for>
+      </div>
+      <select aria-label="Type de route" style="border: 1px solid #754f4440; border-radius: 6px; padding: 10px; background: #fff">
+        <option>Toutes</option><option>Statiques</option><option>Dynamiques</option>
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: flex-start; background: #fdf3e4; border: 1px solid #f9c784; border-radius: 10px; padding: 14px 18px; font-size: 14px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#754f44" stroke-width="2" aria-hidden="true" style="flex-shrink: 0"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+      <span><strong>Les routes existantes répondent exactement comme avant</strong> : même contenu, même ordre des clés, mêmes codes. Les options dynamiques s'appliquent seulement aux routes créées avec la nouvelle interface. Pour rendre une route existante dynamique, on la <strong>duplique</strong> sous un nouveau nom.</span>
+    </div>
+
+    <sc-for list="{{sections}}" as="s" hint-placeholder-count="2">
+      <section style="background: #fff; border: 1px solid #754f4424; border-radius: 10px; overflow: hidden">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; background: #f8f6f4; border-bottom: 1px solid #754f4424">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="font-family: Silkscreen, cursive; font-size: 15px; color: #754f44">{{s.name}}</span>
+            <span style="font-size: 13px; color: #5a5552">{{s.meta}}</span>
+          </div>
+          <button style="font-size: 13px; color: #b5492e; background: transparent; border: 1px solid #b5492e; border-radius: 6px; padding: 8px 12px; cursor: pointer">Copier toutes les URL du groupe</button>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 820px">
+            <thead>
+              <tr style="text-align: left; color: #5a5552; font-size: 12px; text-transform: uppercase; letter-spacing: .04em">
+                <th style="padding: 10px 18px; font-weight: 700">Méthode</th>
+                <th style="padding: 10px 8px; font-weight: 700">Chemin</th>
+                <th style="padding: 10px 8px; font-weight: 700">Comportement</th>
+                <th style="padding: 10px 8px; font-weight: 700">Modifiée</th>
+                <th style="padding: 10px 18px; font-weight: 700; text-align: right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{s.rows}}" as="r" hint-placeholder-count="4">
+                <tr style="border-top: 1px solid #754f4418">
+                  <td style="padding: 12px 18px"><span style="font-family: Consolas, ui-monospace, monospace; font-size: 12px; font-weight: 700; color: #fff; background: {{r.mColor}}; padding: 3px 8px; border-radius: 4px">{{r.method}}</span></td>
+                  <td style="padding: 12px 8px; font-family: Consolas, ui-monospace, monospace; color: #373737">{{r.path}}</td>
+                  <td style="padding: 12px 8px">
+                    <div style="display: flex; flex-wrap: wrap; gap: 4px">
+                      <sc-for list="{{r.tags}}" as="t" hint-placeholder-count="2">
+                        <span style="font-size: 12px; padding: 3px 8px; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</span>
+                      </sc-for>
+                    </div>
+                  </td>
+                  <td style="padding: 12px 8px; color: #5a5552; white-space: nowrap">{{r.date}}</td>
+                  <td style="padding: 8px 18px">
+                    <div style="display: flex; justify-content: flex-end; gap: 4px">
+                      <a href="#" aria-label="Tester" title="Tester" style="display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 6px; background: #fce3c0; color: #754f44"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg></a>
+                      <button aria-label="Copier l'URL" title="Copier l'URL" style="width: 36px; height: 36px; border: 0; border-radius: 6px; background: #fce3c0; color: #754f44; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a1 1 0 0 1 1-1h10"></path></svg></button>
+                      <a href="Route.dc.html" aria-label="Dupliquer en route dynamique" title="Dupliquer en route dynamique" style="display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 6px; background: #fce3c0; color: #754f44"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 8h11v11H8zM16 8V5H5v11h3M13.5 11v5M11 13.5h5"></path></svg></a>
+                      <a href="Route.dc.html" aria-label="Modifier" title="Modifier" style="display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 6px; background: #b5492e; color: #fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></a>
+                      <button aria-label="Supprimer" title="Supprimer" style="width: 36px; height: 36px; border: 1px solid #754f4440; border-radius: 6px; background: #fff; color: #a3281c; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+                    </div>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </sc-for>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; background: #f8f6f4; border: 1px dashed #754f4440; border-radius: 10px; color: #5a5552; font-size: 14px">
+      <span><strong style="font-family: Silkscreen, cursive; font-weight: 400; color: #754f44">crisis-os</strong> · 20 routes statiques (replié)</span>
+      <button style="font-size: 13px; color: #754f44; background: transparent; border: 0; cursor: pointer; text-decoration: underline">Déplier</button>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1580}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sel = (this.state && this.state.group) || 'tous';
+    const G = [['tous','Toutes',35],['heros-associes','heros-associes',9],['crisis-os','crisis-os',20],['dom','dom',3],['react','react',3]];
+    const groups = G.map(([id,label,count]) => ({ label, count, pick: () => this.setState({ group: id }),
+      style: 'cursor:pointer;font-size:13px;padding:9px 12px;border-radius:999px;border:1px solid ' + (sel===id?'#754f44;background:#754f44;color:#fff':'#754f4440;background:#fff;color:#373737') }));
+    const C = { bg:'#fce3c0', fg:'#5f3f36' }, B = { bg:'#e6eefa', fg:'#1f4a80' }, S = { bg:'#e7e7e7', fg:'#373737' }, W = { bg:'#e4efd4', fg:'#3b5a17' }, A = { bg:'#f3dede', fg:'#8a2a1c' };
+    const t = (label, c) => ({ label, bg: c.bg, fg: c.fg });
+    const get = '#2f7a46', post = '#1f4a80';
+    const N = { bg:'#f9c784', fg:'#5f3f36' };
+    const st = (path, date) => ({ method:'GET', mColor:get, path, tags:[t('Statique · inchangée',S)], date });
+    const heros = [
+      { method:'GET', mColor:get, path:'heros-associes-api-heros', tags:[t('Nouvelle',N),t('Collection',C),t('/:id',C),t('Filtres',C),t('Pagination',C)], date:'exemple' },
+      { method:'POST', mColor:post, path:'heros-associes-api-reservations', tags:[t('Nouvelle',N),t('Bac à sable',W),t('Jeton requis',A),t('Gabarits',B)], date:'exemple' },
+      st('heros-associes-heros','29/11'), st('heros-associes-heros-en','29/11'), st('heros-associes-heros-v2','29/11'),
+      st('heros-associes-bestiaire','29/11'), st('heros-associes-avis-1','29/11'), st('heros-associes-avis-2','29/11'),
+      st('heros-associes-avis-3','29/11'), st('heros-associes-avis-4','29/11'), st('heros-associes-tarifs-ia','29/11')
+    ];
+    const dom = [ st('dom-products','12/09'), st('dom-users','12/09'), st('dom-user-base','12/09') ];
+    return { groups, sections: [
+      { name:'heros-associes', meta:'9 existantes + 2 nouvelles (exemples) · cours Express.js', rows: heros },
+      { name:'dom', meta:'3 routes · JavaScript DOM', rows: dom }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

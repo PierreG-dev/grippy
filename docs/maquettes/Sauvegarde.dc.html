@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Grippy – Sauvegarde</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#efece9}
+*{box-sizing:border-box}
+button,input,select{font:inherit}
+a{color:#b5492e}a:hover{color:#754f44}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Lato, sans-serif; color: #373737; background: #efece9">
+  <header style="background: #754f44; color: #fce3c0">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <span style="font-family: Silkscreen, cursive; font-size: 22px; color: #fff">GRIPPY</span>
+        <span style="font-family: Silkscreen, cursive; font-size: 11px; color: #f9c784">CDN + MOCK API</span>
+      </div>
+      <nav style="display: flex; flex-wrap: wrap; gap: 4px; flex-grow: 1">
+        <a href="Fichiers.dc.html" style="font-family: Silkscreen, cursive; font-size: 13px; color: #fce3c0; text-decoration: none; padding: 10px 14px; border-radius: 6px">Fichiers</a>
+        <a href="Main.dc.html" style="font-family: Silkscreen, cursive; font-size: 13px; color: #fce3c0; text-decoration: none; padding: 10px 14px; border-radius: 6px">Routes</a>
+        <a href="Sauvegarde.dc.html" style="font-family: Silkscreen, cursive; font-size: 13px; color: #373737; background: #f9c784; text-decoration: none; padding: 10px 14px; border-radius: 6px">Sauvegarde</a>
+      </nav>
+      <a href="#" style="font-size: 14px; color: #fce3c0">Déconnexion</a>
+    </div>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+    <div>
+      <h1 style="margin: 0; font-family: Silkscreen, cursive; font-weight: 400; font-size: 32px; color: #b5492e">Sauvegarde</h1>
+      <p style="margin: 6px 0 0; color: #5a5552">Une seule archive contient tout : les fichiers, les routes et leurs options. Elle se restaure en un clic.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
+      <section style="background: #fff; border: 1px solid #754f4424; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-family: Silkscreen, cursive; font-weight: 400; font-size: 18px; color: #754f44">Exporter</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+          <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #b5492e"> Fichiers <span style="color: #5a5552">(650)</span></label>
+          <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #b5492e"> Routes et options <span style="color: #5a5552">(35)</span></label>
+          <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #b5492e"> Bacs à sable des stagiaires</label>
+        </div>
+        <div style="background: #2b211e; color: #fce3c0; border-radius: 8px; padding: 14px; font-family: Consolas, ui-monospace, monospace; font-size: 13px; line-height: 1.6; white-space: pre">grippy-sauvegarde-2026-12-04.zip
+├── manifest.json   <span style="color: #f9c784">version, date, inventaire</span>
+├── mocks.json      <span style="color: #f9c784">routes + options</span>
+└── files/
+    ├── heros-associes/…
+    └── crypto/…</div>
+        <button style="cursor: pointer; align-self: flex-start; font-family: Silkscreen, cursive; font-size: 14px; color: #fff; background: #b5492e; box-shadow: 0 3px 0 #7f3220; border: 0; padding: 13px 20px; border-radius: 6px">Télécharger la sauvegarde</button>
+      </section>
+
+      <section style="background: #fff; border: 1px solid #754f4424; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-family: Silkscreen, cursive; font-weight: 400; font-size: 18px; color: #754f44">Importer</h2>
+        <div style="border: 2px dashed #e07a5f; background: #fdf3e4; border-radius: 10px; padding: 22px; text-align: center; color: #754f44">Déposez une archive <strong>grippy-sauvegarde-*.zip</strong></div>
+        <div role="radiogroup" aria-label="Mode d'import" style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+          <label style="display: flex; gap: 10px; align-items: flex-start"><input type="radio" name="mode" checked style="width: 18px; height: 18px; accent-color: #b5492e; margin-top: 2px"><span><strong>Fusionner</strong><br><span style="font-size: 13px; color: #5a5552">Ajoute ce qui manque, demande avant d'écraser.</span></span></label>
+          <label style="display: flex; gap: 10px; align-items: flex-start"><input type="radio" name="mode" style="width: 18px; height: 18px; accent-color: #b5492e; margin-top: 2px"><span><strong>Tout remplacer</strong><br><span style="font-size: 13px; color: #5a5552">Une sauvegarde automatique de l'état actuel est faite avant.</span></span></label>
+        </div>
+        <div style="background: #f8f6f4; border-radius: 8px; padding: 14px; font-size: 14px; display: flex; flex-direction: column; gap: 6px">
+          <strong style="font-family: Silkscreen, cursive; font-weight: 400; font-size: 12px; color: #754f44">Aperçu avant import</strong>
+          <span><span style="color: #2f6b3e; font-weight: 700">[N]</span> fichiers nouveaux · <span style="color: #b5492e; font-weight: 700">[N]</span> déjà présents (identiques ignorés)</span>
+          <span><span style="color: #2f6b3e; font-weight: 700">[N]</span> routes nouvelles · <span style="color: #b5492e; font-weight: 700">[N]</span> routes en conflit</span>
+        </div>
+        <button disabled style="align-self: flex-start; font-family: Silkscreen, cursive; font-size: 14px; color: #5a5552; background: #e7e7e7; border: 0; padding: 13px 20px; border-radius: 6px">Importer</button>
+      </section>
+    </div>
+
+    <section style="background: #fff; border: 1px solid #754f4424; border-radius: 10px; padding: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+      <div style="flex: 1 1 320px">
+        <h2 style="margin: 0; font-family: Silkscreen, cursive; font-weight: 400; font-size: 16px; color: #754f44">Sauvegarde automatique</h2>
+        <p style="margin: 4px 0 0; font-size: 14px; color: #5a5552">Une archive par semaine sur le serveur, les 4 dernières conservées.</p>
+      </div>
+      <select aria-label="Fréquence" style="border: 1px solid #754f4440; border-radius: 6px; padding: 10px; background: #fff"><option>Chaque semaine</option><option>Chaque jour</option><option>Désactivée</option></select>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

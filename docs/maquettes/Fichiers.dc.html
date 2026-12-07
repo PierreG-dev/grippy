@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Grippy – Fichiers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#efece9}
+*{box-sizing:border-box}
+button,input,select{font:inherit}
+a{color:#b5492e}a:hover{color:#754f44}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Lato, sans-serif; color: #373737; background: #efece9">
+  <header style="background: #754f44; color: #fce3c0">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <span style="font-family: Silkscreen, cursive; font-size: 22px; color: #fff">GRIPPY</span>
+        <span style="font-family: Silkscreen, cursive; font-size: 11px; color: #f9c784">CDN + MOCK API</span>
+      </div>
+      <nav style="display: flex; flex-wrap: wrap; gap: 4px; flex-grow: 1">
+        <a href="Fichiers.dc.html" style="font-family: Silkscreen, cursive; font-size: 13px; color: #373737; background: #f9c784; text-decoration: none; padding: 10px 14px; border-radius: 6px">Fichiers</a>
+        <a href="Main.dc.html" style="font-family: Silkscreen, cursive; font-size: 13px; color: #fce3c0; text-decoration: none; padding: 10px 14px; border-radius: 6px">Routes</a>
+        <a href="Sauvegarde.dc.html" style="font-family: Silkscreen, cursive; font-size: 13px; color: #fce3c0; text-decoration: none; padding: 10px 14px; border-radius: 6px">Sauvegarde</a>
+      </nav>
+      <a href="#" style="font-size: 14px; color: #fce3c0">Déconnexion</a>
+    </div>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-family: Silkscreen, cursive; font-weight: 400; font-size: 32px; color: #b5492e">Fichiers</h1>
+        <p style="margin: 6px 0 0; color: #5a5552">650 fichiers · les liens actuels <code style="font-family: Consolas, ui-monospace, monospace; background: #fce3c0; padding: 2px 6px; border-radius: 4px">/files/&lt;id&gt;.ext</code> ne changent pas</p>
+      </div>
+      <button style="cursor: pointer; font-family: Silkscreen, cursive; font-size: 14px; color: #fff; background: #b5492e; box-shadow: 0 3px 0 #7f3220; border: 0; padding: 13px 20px; border-radius: 6px">+ Ajouter des fichiers</button>
+    </div>
+
+    <div style="border: 2px dashed #e07a5f; background: #fdf3e4; border-radius: 10px; padding: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; color: #754f44">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"></path></svg>
+      <span>Déposez vos fichiers ici.</span><label style="display: flex; align-items: center; gap: 6px; font-size: 14px">Dossier <select style="border: 1px solid #754f4440; border-radius: 6px; padding: 6px; background: #fff"><option>Aucun (facultatif)</option><option>heros-associes</option><option>crypto</option></select></label>
+    </div>
+
+    <p style="margin: -8px 0 0; font-size: 13px; color: #5a5552">Envoi depuis learn par la route dédiée (jeton admin) : inchangé. Sans dossier précisé, le fichier arrive dans « Sans dossier ». Le dossier n'est qu'un classement : il ne change jamais l'URL du fichier.</p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <aside style="flex: 1 1 220px; background: #fff; border: 1px solid #754f4424; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-family: Silkscreen, cursive; font-size: 12px; color: #754f44; padding: 6px 10px">Dossiers · facultatifs</span>
+        <sc-for list="{{folders}}" as="f" hint-placeholder-count="6">
+          <button onClick="{{f.pick}}" style="cursor: pointer; text-align: left; font-size: 14px; border: 0; border-radius: 6px; padding: 10px; display: flex; justify-content: space-between; {{f.style}}"><span>{{f.label}}</span><span style="opacity: .7">{{f.count}}</span></button>
+        </sc-for>
+        <button style="cursor: pointer; text-align: left; font-size: 13px; color: #b5492e; background: transparent; border: 0; padding: 10px">+ Nouveau dossier</button>
+      </aside>
+
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+          <label style="flex: 1 1 240px; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #754f4440; border-radius: 6px; padding: 0 12px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5a5552" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input type="search" placeholder="Rechercher un fichier…" aria-label="Rechercher un fichier" style="border: 0; outline: 0; padding: 11px 0; width: 100%; background: transparent">
+          </label>
+          <select aria-label="Type" style="border: 1px solid #754f4440; border-radius: 6px; padding: 10px; background: #fff"><option>Tous les types</option><option>Archives (zip, 7z, gz)</option><option>Images</option><option>PDF</option><option>Audio</option></select>
+          <select aria-label="Tri" style="border: 1px solid #754f4440; border-radius: 6px; padding: 10px; background: #fff"><option>Plus récents</option><option>Nom</option><option>Taille</option></select>
+          <select aria-label="Origine" style="border: 1px solid #754f4440; border-radius: 6px; padding: 10px; background: #fff"><option>Toutes origines</option><option>Interface</option><option>learn (API)</option></select>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #754f44; color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 14px">
+          <strong>2 sélectionnés</strong>
+          <span style="flex-grow: 1"></span>
+          <button style="cursor: pointer; font-size: 13px; color: #373737; background: #f9c784; border: 0; border-radius: 6px; padding: 8px 12px">Télécharger (.zip)</button>
+          <button style="cursor: pointer; font-size: 13px; color: #373737; background: #f9c784; border: 0; border-radius: 6px; padding: 8px 12px">Classer dans…</button>
+          <button style="cursor: pointer; font-size: 13px; color: #fff; background: transparent; border: 1px solid #fce3c0; border-radius: 6px; padding: 8px 12px">Supprimer</button>
+        </div>
+
+        <div style="background: #fff; border: 1px solid #754f4424; border-radius: 10px; overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 900px">
+            <thead>
+              <tr style="text-align: left; color: #5a5552; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; background: #f8f6f4">
+                <th style="padding: 10px 14px; width: 40px"><input type="checkbox" aria-label="Tout sélectionner" style="width: 18px; height: 18px; accent-color: #b5492e"></th>
+                <th style="padding: 10px 8px">Fichier</th>
+                <th style="padding: 10px 8px">Dossier</th>
+                <th style="padding: 10px 8px">Origine</th>
+                <th style="padding: 10px 8px">Taille</th>
+                <th style="padding: 10px 8px">Ajouté</th>
+                <th style="padding: 10px 14px; text-align: right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{files}}" as="f" hint-placeholder-count="7">
+                <tr style="border-top: 1px solid #754f4418; background: {{f.bg}}">
+                  <td style="padding: 12px 14px"><input type="checkbox" checked="{{f.sel}}" aria-label="Sélectionner" style="width: 18px; height: 18px; accent-color: #b5492e"></td>
+                  <td style="padding: 10px 8px">
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <span style="font-family: Silkscreen, cursive; font-size: 10px; color: #754f44; background: #fce3c0; border-radius: 4px; padding: 6px 4px; min-width: 40px; text-align: center">{{f.ext}}</span>
+                      <div style="min-width: 0">
+                        <div style="font-weight: 700; display: flex; flex-wrap: wrap; gap: 6px; align-items: center">{{f.name}}
+                        </div>
+                        <div style="font-family: Consolas, ui-monospace, monospace; font-size: 12px; color: #5a5552">{{f.url}}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="padding: 10px 8px; white-space: nowrap; color: {{f.folderColor}}">{{f.folder}}</td>
+                  <td style="padding: 10px 8px; white-space: nowrap"><span style="font-size: 12px; padding: 3px 8px; border-radius: 999px; background: {{f.oBg}}; color: {{f.oFg}}">{{f.origin}}</span></td>
+                  <td style="padding: 10px 8px; color: #5a5552; white-space: nowrap">{{f.size}}</td>
+                  <td style="padding: 10px 8px; color: #5a5552; white-space: nowrap">{{f.date}}</td>
+                  <td style="padding: 8px 14px">
+                    <div style="display: flex; justify-content: flex-end; gap: 4px">
+                      <button aria-label="Copier le lien" title="Copier le lien" style="width: 36px; height: 36px; border: 0; border-radius: 6px; background: #fce3c0; color: #754f44; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"></path></svg></button>
+                      <button aria-label="Supprimer" title="Supprimer" style="width: 36px; height: 36px; border: 1px solid #754f4440; border-radius: 6px; background: #fff; color: #a3281c; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+                    </div>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: #5a5552">
+          <span>1–50 sur 650</span>
+          <div style="display: flex; gap: 4px">
+            <button style="cursor: pointer; min-width: 40px; height: 40px; border-radius: 6px; border: 0; background: #754f44; color: #fff">1</button>
+            <button style="cursor: pointer; min-width: 40px; height: 40px; border-radius: 6px; border: 1px solid #754f4440; background: #fff">2</button>
+            <button style="cursor: pointer; min-width: 40px; height: 40px; border-radius: 6px; border: 1px solid #754f4440; background: #fff">3</button>
+            <span style="padding: 10px 4px">…</span>
+            <button style="cursor: pointer; min-width: 40px; height: 40px; border-radius: 6px; border: 1px solid #754f4440; background: #fff">13</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cur = (this.state && this.state.f) || 'tous';
+    const folders = [['tous','Tous','650'],['sans','Sans dossier',''],['heros-associes','heros-associes',''],['defis','défis Express',''],['crypto','crypto','']]
+      .map(([id,label,count]) => ({ label, count, pick: () => this.setState({ f: id }),
+        style: cur === id ? 'background:#fce3c0;color:#5f3f36;font-weight:700' : 'background:transparent;color:#373737' }));
+    const F = (name, id, size, date, folder, api, sel) => ({ name, ext: name.split('.').pop().toUpperCase(), size, date, sel: !!sel,
+      url: '/files/' + id + '.' + name.split('.').pop(), bg: sel ? '#fdf3e4' : '#fff',
+      folder: folder || '—', folderColor: folder ? '#373737' : '#8a8380',
+      origin: api ? 'learn (API)' : (api === null ? '—' : 'Interface'), oBg: api ? '#e6eefa' : '#f1eeeb', oFg: api ? '#1f4a80' : '#5a5552' });
+    const files = [
+      F('heros-associes-ch12-depart.zip','feb5d35578494215bdca24741dcb72fd','94,4 Ko','03/12/2026','heros-associes',false,true),
+      F('06-cagnotte-de-josiane-depart.zip','d9d9bc637fe74f5a84eb5f1e002fae1f','24,3 Ko','02/12/2026','défis Express',false,true),
+      F('05-traduire-le-grimoire-depart.zip','348b78198c2f4e01ac018f444289d9d2','26,3 Ko','02/12/2026','',false),
+      F('04-balai-le-moins-cher-depart.zip','4e9a34ebc13c4ad190957bd166a2cccb','22,1 Ko','02/12/2026','',false),
+      F('heros-associes-depart.zip','f341ea2a52b94d44a49d72348e7493ad','32,2 Ko','01/12/2026','',null),
+      F('challenge_crypto_3.zip','aabbda0a688a46348491af8658f8f4f2','1,5 Ko','30/11/2026','',null),
+      F('crypto_watcher_7.zip','fef90bc1a520483a8d31ee40a01618e0','1,8 Ko','30/11/2026','',null)
+    ];
+    return { folders, files };
+  }
+}
+</script>
+</body>
+</html>
