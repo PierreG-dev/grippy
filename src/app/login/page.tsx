@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { sessionUser } from "@/lib/http";
+import { StarField } from "@/components/StarField";
 import { PasswordField } from "./PasswordField";
 
 export const metadata: Metadata = { title: "Connexion" };
@@ -18,11 +19,12 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <div className="login-page">
       <main className="login-main">
+        <StarField />
         {/* Formulaire HTML classique : mêmes champs et même adresse que l'ancienne version. */}
         <form method="post" action="/login" className="login-card">
           <h1 className="login-brand" style={{ margin: 0, fontWeight: 400 }}>
             <span className="n">GRIPPY</span>
-            <span className="t">CDN + MOCK API · ADMIN</span>
+            <span className="t">CDN · ADMIN</span>
           </h1>
 
           {error && (

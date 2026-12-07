@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="topbar-inner">
           <Link href="/" className="brand">
             <span className="brand-name">GRIPPY</span>
-            <span className="brand-tag">CDN + MOCK API</span>
+            <span className="brand-tag">CDN</span>
           </Link>
           <Nav />
           <a href="/logout" className="logout">
