@@ -156,7 +156,7 @@ export function BackupView({ counts, settings, lastAuto, backups }: Props) {
           <h2 className="h2" style={{ fontSize: 18 }}>
             Importer
           </h2>
-          <input ref={input} type="file" accept=".zip,application/zip" hidden onChange={(e) => (upload(e.target.files?.[0]), (e.target.value = ""))} />
+          <input ref={input} type="file" accept=".zip,.json,application/zip,application/json" hidden onChange={(e) => (upload(e.target.files?.[0]), (e.target.value = ""))} />
           <div
             className={`dropzone ${dragOver ? "over" : ""}`}
             style={{ padding: 22 }}
@@ -172,7 +172,7 @@ export function BackupView({ counts, settings, lastAuto, backups }: Props) {
             }}
           >
             <span>
-              Déposez une archive <strong>grippy-sauvegarde-*.zip</strong> (ou un ancien backup.zip), ou{" "}
+              Déposez une archive <strong>grippy-sauvegarde-*.zip</strong> (ou un ancien backup.zip, ou l&apos;export des routes de l&apos;ancienne version), ou{" "}
               <button type="button" className="linkish" style={{ fontSize: "inherit" }} onClick={() => input.current?.click()}>
                 choisissez-la
               </button>
@@ -213,6 +213,7 @@ export function BackupView({ counts, settings, lastAuto, backups }: Props) {
                   </span>
                 )}
                 {preview.kind === "ancien" && <span className="hint">Ancien backup.zip : fichiers et noms d&apos;origine, sans routes.</span>}
+                {preview.kind === "ancien-routes" && <span className="hint">Export des routes de l&apos;ancienne version : routes seulement, sans fichiers.</span>}
                 <span>
                   <span className="stat-ok">{preview.files.added.length}</span> fichiers nouveaux ·{" "}
                   <span className="stat-warn">{preview.files.identical.length + preview.files.conflicts.length}</span> déjà présents (

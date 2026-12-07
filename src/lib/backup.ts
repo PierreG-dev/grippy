@@ -12,6 +12,8 @@ import { Writable } from "node:stream";
 import { db, getMeta, setMeta } from "./db";
 import { paths } from "./config";
 import { filePath, isSafeName, type FileRow } from "./files";
+import { MOCK_PREFIX } from "./mock-engine";
+import { parseLossless, pyDumpIndent, PyNumber, type PyValue } from "./pyjson";
 import { listRoutes, type RouteRow } from "./routes";
 import { eachZipEntry } from "./unzip";
 import { zipStream, type ZipEntry } from "./zip";
@@ -147,7 +149,7 @@ export async function runAutoBackupIfDue(now = Date.now()) {
 
 export interface ImportPreview {
   id: string;
-  kind: "grippy" | "ancien";
+  kind: "grippy" | "ancien" | "ancien-routes";
   manifest: Manifest | null;
   files: { added: string[]; identical: string[]; conflicts: { name: string; label: string }[] };
   routes: { added: string[]; identical: string[]; conflicts: string[] };
@@ -155,7 +157,7 @@ export interface ImportPreview {
 }
 
 interface ParsedArchive {
-  kind: "grippy" | "ancien";
+  kind: ImportPreview["kind"];
   manifest: Manifest | null;
   files: FilesJson;
   routes: RouteEntry[];
@@ -170,32 +172,97 @@ export async function saveImportUpload(src: string): Promise<string> {
   return id;
 }
 
+/**
+ * Export des routes de l'ancienne version (grippy-mocks-*.json, ou mocks.json de /admin/mocks/download) :
+ * `{ "/api/mock/…": { method, response } }`. Renvoie null si le JSON n'a pas cette forme.
+ */
+function legacyMocksRoutes(raw: string): RouteEntry[] | null {
+  let data: PyValue;
+  try {
+    data = parseLossless(raw);
+  } catch {
+    return null;
+  }
+  const isObject = (v: PyValue): v is { [key: string]: PyValue } => !!v && typeof v === "object" && !Array.isArray(v) && !(v instanceof PyNumber);
+  if (!isObject(data)) return null;
+  const entries = Object.entries(data);
+  if (!entries.length || !entries.every(([p, def]) => p.startsWith(MOCK_PREFIX) && isObject(def) && "response" in def)) return null;
+  const now = new Date().toISOString();
+  return entries.map(([p, def]) => {
+    const d = def as { [key: string]: PyValue };
+    return {
+      path: p,
+      method: typeof d.method === "string" ? d.method.toUpperCase() : "GET",
+      body: pyDumpIndent(d.response, false),
+      legacy: true,
+      group_name: null,
+      options: null,
+      created_at: now,
+      updated_at: now,
+    };
+  });
+}
+
+const LEGACY_MOCKS_MAX = 50 * 1024 * 1024;
+
+function isZip(file: string) {
+  const fd = fs.openSync(file, "r");
+  try {
+    const head = Buffer.alloc(2);
+    fs.readSync(fd, head, 0, 2, 0);
+    return head.toString("latin1") === "PK";
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
 async function parseArchive(zipPath: string): Promise<ParsedArchive> {
+  const emptyFiles = (): FilesJson => ({ folders: [], files: [], metadata_orphans: [] });
+
+  // Fichier JSON seul (pas une archive) : export des routes de l'ancienne version.
+  if (!isZip(zipPath)) {
+    const routes = fs.statSync(zipPath).size <= LEGACY_MOCKS_MAX ? legacyMocksRoutes(fs.readFileSync(zipPath, "utf8")) : null;
+    if (!routes) throw new Error("Fichier non reconnu : ni archive .zip, ni export des routes de l'ancienne version.");
+    return { kind: "ancien-routes", manifest: null, files: emptyFiles(), routes };
+  }
+
   let manifest: Manifest | null = null;
   let files: FilesJson | null = null;
   let routes: RouteEntry[] = [];
+  let legacyRoutes: RouteEntry[] | null = null;
   let legacyMetadata: Record<string, { original_name?: string }> | null = null;
   const legacyBlobs = new Map<string, { size: number; mtime: Date }>();
 
   await eachZipEntry(zipPath, async (e) => {
     if (e.name === "manifest.json") manifest = JSON.parse((await e.read()).toString("utf8"));
     else if (e.name === "files.json") files = JSON.parse((await e.read()).toString("utf8"));
-    else if (e.name === "mocks.json") routes = JSON.parse((await e.read()).toString("utf8"));
     else if (e.name === "metadata.json") legacyMetadata = JSON.parse((await e.read()).toString("utf8"));
     else if (e.name.startsWith("files/")) return;
-    else if (!e.name.includes("/")) legacyBlobs.set(e.name, { size: e.size, mtime: e.mtime });
+    else if (e.name.endsWith(".json") && !e.name.includes("/") && e.size <= LEGACY_MOCKS_MAX) {
+      // mocks.json d'une sauvegarde (tableau), ou export des routes de l'ancienne version (objet).
+      const raw = (await e.read()).toString("utf8");
+      const old = legacyMocksRoutes(raw);
+      if (old) legacyRoutes = old;
+      else if (e.name === "mocks.json") routes = JSON.parse(raw);
+      else legacyBlobs.set(e.name, { size: e.size, mtime: e.mtime });
+    } else if (!e.name.includes("/")) legacyBlobs.set(e.name, { size: e.size, mtime: e.mtime });
   });
 
   if (manifest) {
     const m = manifest as Manifest;
     if (m.format !== BACKUP_FORMAT) throw new Error("Archive non reconnue (manifeste inconnu).");
     if (m.version > BACKUP_VERSION) throw new Error("Sauvegarde faite par une version plus récente de Grippy.");
-    return { kind: "grippy", manifest: m, files: files ?? { folders: [], files: [], metadata_orphans: [] }, routes };
+    return { kind: "grippy", manifest: m, files: files ?? emptyFiles(), routes };
+  }
+
+  // Affectés dans le rappel ci-dessus : TypeScript ne le voit pas.
+  const oldRoutes = legacyRoutes as RouteEntry[] | null;
+  if (oldRoutes && !legacyMetadata && !legacyBlobs.size) {
+    return { kind: "ancien-routes", manifest: null, files: emptyFiles(), routes: oldRoutes };
   }
 
   // Ancien « Télécharger tout » (backup.zip) : fichiers à plat et metadata.json.
   if (legacyMetadata || legacyBlobs.size) {
-    // Affecté dans le rappel ci-dessus : TypeScript ne le voit pas.
     const meta = (legacyMetadata as Record<string, { original_name?: string }> | null) ?? {};
     const list: FileEntry[] = [...legacyBlobs].map(([name, b]) => ({
       name,
@@ -211,10 +278,10 @@ async function parseArchive(zipPath: string): Promise<ParsedArchive> {
       kind: "ancien",
       manifest: null,
       files: { folders: [], files: list, metadata_orphans: [] },
-      routes: [],
+      routes: oldRoutes ?? [],
     };
   }
-  throw new Error("Archive non reconnue : ni sauvegarde Grippy, ni ancien backup.zip.");
+  throw new Error("Archive non reconnue : ni sauvegarde Grippy, ni ancien backup.zip, ni export des routes.");
 }
 
 const blobName = (p: ParsedArchive, name: string) => (p.kind === "ancien" ? name : `files/${name}`);
@@ -282,7 +349,7 @@ export async function applyImport(id: string, opts: ApplyOptions) {
   // Fichiers : extraits vers un nom temporaire puis renommés.
   fs.mkdirSync(paths.uploads(), { recursive: true });
   const byBlob = new Map(p.files.files.map((f) => [blobName(p, f.name), f.name]));
-  await eachZipEntry(zipPath, async (e) => {
+  if (wantedFiles.size) await eachZipEntry(zipPath, async (e) => {
     const name = byBlob.get(e.name);
     if (!name || !wantedFiles.has(name)) return;
     const tmp = path.join(paths.uploads(), `.${name}.import`);
