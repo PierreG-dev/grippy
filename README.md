@@ -28,7 +28,7 @@ npm run dev                     # http://localhost:3000
 | `server.mjs` | Serveur : Next.js + rétablit `Content-Length` (retiré par Next) et fusionne les `//` |
 | `src/proxy.ts` | Redirige vers `/login` sans session (pages d'administration) |
 | `src/app/api/mock/[...path]` | Routes mock (format legacy exact, nouvelles routes, options dynamiques) |
-| `src/app/files/[name]` | Fichiers publics (mêmes en-têtes que Werkzeug, ETag et dates d'origine) |
+| `src/app/files/[name]` | Fichiers publics (en-têtes de Werkzeug, ETag et dates d'origine ; cache d'un an, requêtes Range) |
 | `src/app/api/*`, `src/app/admin/*` | Anciennes adresses (jeton ou session), à l'identique |
 | `src/app/(admin)` | Nouvelle interface : Fichiers, Routes, Sauvegarde |
 | `src/lib/pyjson.ts`, `src/lib/werkzeug.ts` | Reproduction de `jsonify`, `secure_filename`, types MIME de Flask |
@@ -50,7 +50,7 @@ Les liens renvoyés utilisent `PUBLIC_URL`, ou l'hôte de la requête s'il n'est
 
 | Méthode et chemin | Accès | Rôle |
 |---|---|---|
-| `GET`, `HEAD /files/<nom>` | public | Télécharge un fichier (`Content-Disposition: attachment`, CORS `*`, `ETag`, `Last-Modified`, 304 sur `If-None-Match` / `If-Modified-Since`). 404 au format Flask si absent. |
+| `GET`, `HEAD /files/<nom>` | public | Télécharge un fichier (`Content-Disposition: attachment`, CORS `*`, `ETag`, `Last-Modified`, 304 sur `If-None-Match` / `If-Modified-Since`). Cache : `public, max-age=31536000, immutable` (nom aléatoire, contenu fixe ; un fichier supprimé peut rester servi par les caches). Plage unique `Range: bytes=…` → 206 (`If-Range` respecté), 416 hors du fichier. 404 au format Flask si absent. |
 | `POST /api/upload` | jeton | Envoi d'un fichier (multipart, champ `file`). Champ ou paramètre `dossier` facultatif (voir plus bas). |
 | `GET /api/files` | jeton | Liste : `[{"name", "size", "url"}]`, du plus ancien au plus récent. |
 | `DELETE /api/delete/<nom>` | jeton | Supprime : `{"message": "File deleted"}`, sinon 404 `{"error": "File not found"}`. |

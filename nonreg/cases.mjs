@@ -51,11 +51,17 @@ export const COMPARE_OVERRIDES = {
  * Comparaison appliquée au rejeu d'un cas.
  * Changement voulu : les fichiers compressés (.gz…) ne sont plus servis avec Content-Encoding
  * (le navigateur les décompressait en gardant le nom .gz). Contenu et autres en-têtes : identiques.
+ * Changement voulu : fichiers mis en cache un an (Cache-Control immutable au lieu de no-cache)
+ * et requêtes Range acceptées (Content-Range et Accept-Ranges exposés en CORS).
  */
+const FILE_HEADERS_CHANGED = ["cache-control", "access-control-expose-headers"];
+
 export function compareFor(c) {
   if (COMPARE_OVERRIDES[c.id]) return COMPARE_OVERRIDES[c.id];
-  if (c.id.startsWith("file GET ") && /\.(gz|bz2|xz|br|Z)$/.test(c.path)) {
-    return { ...c.compare, headers: c.compare.headers.filter((h) => h !== "content-encoding") };
+  if (c.id.startsWith("file GET ")) {
+    const gz = /\.(gz|bz2|xz|br|Z)$/.test(c.path);
+    const skip = (h) => FILE_HEADERS_CHANGED.includes(h) || (gz && h === "content-encoding");
+    return { ...c.compare, headers: c.compare.headers.filter((h) => !skip(h)) };
   }
   return c.compare;
 }
